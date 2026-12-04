@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena de Robôs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Torneio de máquinas</p>
+        <h1>ARENA <span>DE ROBÔS</span></h1>
+      </div>
+      <div class="roundBadge">Turno <strong id="roundNumber">1</strong></div>
+    </header>
+
+    <section id="selectionScreen" class="panel selectionPanel">
+      <div class="sectionHeading">
+        <span>01</span>
+        <div>
+          <p>Pré-batalha</p>
+          <h2>Escolha seu robô</h2>
+        </div>
+      </div>
+
+      <div id="robotChoices" class="selectionGrid"></div>
+      <button id="startButton" class="primaryButton">Entrar na arena</button>
+    </section>
+
+    <section id="battleScreen" class="battle hidden">
+      <div class="fighters">
+        <article id="fighterPlayer" class="fighter fighterOne"></article>
+        <div class="versus">VS</div>
+        <article id="fighterCpu" class="fighter fighterTwo"></article>
+      </div>
+
+      <div class="combatPanel">
+        <div class="turnInfo">
+          <p>Turno atual</p>
+          <h2 id="turnTitle">Sua vez</h2>
+        </div>
+
+        <div class="actions">
+          <button class="actionButton attack" data-action="quick">
+            <span class="actionIcon">⚔</span>
+            <span><strong>Ataque rápido</strong><small>10 EP • 10–15 dano</small></span>
+          </button>
+          <button class="actionButton heavy" data-action="heavy">
+            <span class="actionIcon">◆</span>
+            <span><strong>Ataque pesado</strong><small>25 EP • 25–35 dano</small></span>
+          </button>
+          <button class="actionButton defend" data-action="defend">
+            <span class="actionIcon">◈</span>
+            <span><strong>Defender</strong><small>5 EP • reduz 70%</small></span>
+          </button>
+          <button class="actionButton recharge" data-action="recharge">
+            <span class="actionIcon">ϟ</span>
+            <span><strong>Recarregar</strong><small>+25 EP • vulnerável</small></span>
+          </button>
+        </div>
+
+        <div class="logBox">
+          <h3>Registro da batalha</h3>
+          <div id="battleLog" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="winnerScreen" class="panel winner hidden">
+      <p class="eyebrow">Batalha encerrada</p>
+      <div id="winnerIcon" class="winnerIcon">★</div>
+      <h2 id="winnerTitle">O vencedor é</h2>
+      <p id="winnerText"></p>
+      <div class="winnerActions">
+        <button id="rematchButton" class="primaryButton">Revanche</button>
+        <button id="changeButton" class="secondaryButton">Trocar robô</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

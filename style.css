@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --ink: #16202a;
+  --paper: #edf0e8;
+  --lime: #c8ff38;
+  --cyan: #55dded;
+  --pink: #ed91be;
+  --yellow: #ffd45c;
+  --orange: #ff8c42;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Rajdhani", sans-serif;
+  background:
+    linear-gradient(rgba(22,32,42,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,32,42,.04) 1px, transparent 1px),
+    #dfe5dc;
+  background-size: 24px 24px;
+}
+
+button { font: inherit; }
+button:focus-visible { outline: 4px solid rgba(255, 140, 66, .55); outline-offset: 3px; }
+.hidden { display: none !important; }
+
+.app {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 50px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  border-bottom: 3px solid var(--ink);
+  padding: 0 4px 14px;
+}
+
+.eyebrow, .sectionHeading p {
+  margin: 0 0 2px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-family: "Black Ops One", sans-serif;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: .9;
+  letter-spacing: -2px;
+}
+
+.topbar h1 span { color: var(--orange); }
+
+.roundBadge {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.roundBadge strong { display: block; font-size: 28px; line-height: 1; }
+
+.panel, .combatPanel {
+  border: 3px solid var(--ink);
+  background: rgba(249,250,244,.92);
+  box-shadow: 10px 10px 0 rgba(22,32,42,.16);
+}
+
+.selectionPanel { padding: 28px; }
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sectionHeading > span {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+  background: var(--lime);
+  font-size: 22px;
+  font-weight: 800;
+  transform: rotate(-3deg);
+}
+
+.sectionHeading h2 { margin: 0; font-size: 30px; text-transform: uppercase; }
+
+.selectionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.statsPreview {
+  min-width: 68px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 800;
+  color: #687169;
+}
+
+.robotChoices { display: grid; gap: 10px; }
+
+.robotCard {
+  display: grid;
+  grid-template-columns: 64px 1fr 28px;
+  align-items: center;
+  min-height: 82px;
+  width: 100%;
+  border: 2px solid var(--ink);
+  background: white;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: .15s ease;
+}
+
+.robotCard:hover { transform: translateX(5px); }
+.robotCard.selected { background: #edf9ca; box-shadow: inset 7px 0 0 var(--lime); }
+
+.miniRobot {
+  width: 48px;
+  height: 48px;
+  margin-left: 8px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 12px 12px 18px 18px;
+  font-family: "Black Ops One";
+  font-size: 20px;
+}
+
+.cyan { background: var(--cyan); }
+.yellow { background: var(--yellow); }
+.pink { background: var(--pink); }
+
+.robotCard strong { display: block; font-size: 20px; text-transform: uppercase; }
+.robotCard small { color: #687169; text-transform: uppercase; letter-spacing: 1px; }
+.check { opacity: 0; font-size: 20px; font-weight: 800; }
+.robotCard.selected .check { opacity: 1; }
+
+.primaryButton, .secondaryButton {
+  min-width: 210px;
+  min-height: 54px;
+  border: 3px solid var(--ink);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.primaryButton {
+  display: block;
+  margin: 28px auto 0;
+  background: var(--lime);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.primaryButton:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+
+.battle {
+  border: 3px solid var(--ink);
+  background: #bac5bb;
+  box-shadow: 10px 10px 0 rgba(22,32,42,.16);
+}
+
+.fighters {
+  min-height: 330px;
+  display: grid;
+  grid-template-columns: 1fr 90px 1fr;
+  align-items: center;
+  background:
+    linear-gradient(135deg, transparent 75%, rgba(22,32,42,.08) 75%) 0 0 / 36px 36px,
+    #bfcbbf;
+}
+
+.fighter { position: relative; min-height: 330px; padding: 20px 44px 18px; }
+.fighterOne { text-align: right; }
+.fighterTwo { text-align: left; }
+
+.fighterTag {
+  position: absolute;
+  top: 18px;
+  border: 2px solid var(--ink);
+  background: white;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 12px;
+}
+.fighterOne .fighterTag { right: 44px; }
+.fighterTwo .fighterTag { left: 44px; }
+
+.fighter h2 { margin: 4px 0 0; text-transform: uppercase; font-size: 26px; }
+.role { margin: 0 0 12px; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+
+.robotVisual { position: relative; width: 125px; height: 155px; margin: -8px auto 2px; }
+.antenna { position: absolute; width: 3px; height: 24px; left: 61px; top: 0; background: var(--ink); }
+.antenna:after { content:""; position:absolute; width:10px; height:10px; left:-4px; top:-5px; border:2px solid var(--ink); border-radius:50%; background:var(--orange); }
+.head { position:absolute; width:88px; height:58px; left:18px; top:20px; border:4px solid var(--ink); border-radius:16px 16px 8px 8px; display:grid; place-items:center; }
+.head:before, .head:after { content:""; position:absolute; width:13px; height:8px; top:18px; border:3px solid var(--ink); background:white; }
+.head:before { left:14px; } .head:after { right:14px; }
+.head span { z-index:2; opacity:0; }
+.body { position:absolute; width:112px; height:78px; left:6px; top:72px; border:4px solid var(--ink); border-radius:12px 12px 30px 30px; background:inherit; }
+.body i { position:absolute; width:25px; height:54px; top:65px; border:4px solid var(--ink); background:var(--ink); }
+.body i:first-child { left:5px; } .body i:last-child { right:5px; }
+.guarding .robotVisual { transform: scale(.94); filter: drop-shadow(0 0 12px rgba(200,255,56,.9)); }
+
+.versus {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  font-family: "Black Ops One";
+  font-size: 25px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.meterBlock { margin-top: 7px; }
+.meterLabel { display:flex; justify-content:space-between; text-transform:uppercase; font-size:12px; font-weight:800; }
+.fighterOne .meterLabel { flex-direction: row-reverse; }
+.meter { height: 13px; border: 2px solid var(--ink); background: #e8ede4; overflow:hidden; }
+.meter span { display:block; height:100%; transition: width .35s ease; }
+.meter.hp span { background: #63dca1; }
+.meter.energy span { background: #f1cf45; }
+
+.combatPanel {
+  display: grid;
+  grid-template-columns: 170px 1fr 260px;
+  gap: 18px;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  padding: 18px;
+}
+
+.turnInfo { border-right: 2px solid var(--ink); padding-right: 14px; }
+.turnInfo p { margin:0; text-transform:uppercase; font-size:11px; letter-spacing:2px; }
+.turnInfo h2 { margin:4px 0 0; text-transform:uppercase; font-size:20px; }
+.actions { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; }
+
+.actionButton {
+  min-height: 78px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:2px solid var(--ink);
+  background:white;
+  color:var(--ink);
+  cursor:pointer;
+  text-align:left;
+  padding:8px;
+}
+.actionButton:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 5px 0 var(--ink); }
+.actionButton:disabled { opacity:.38; cursor:not-allowed; }
+.actionIcon { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border:2px solid var(--ink); font-size:20px; }
+.attack .actionIcon { background:var(--orange); }
+.defend .actionIcon { background:var(--cyan); }
+.recharge .actionIcon { background:var(--yellow); }
+.heavy .actionIcon { background: var(--pink); }
+.actionButton strong, .actionButton small { display:block; }
+.actionButton strong { text-transform:uppercase; font-size:16px; }
+.actionButton small { font-size:10px; }
+
+.logBox { border-left:2px solid var(--ink); padding-left:18px; }
+.logBox h3 { margin:0 0 6px; text-transform:uppercase; font-size:13px; }
+#battleLog { height:78px; overflow:auto; }
+#battleLog p { margin:0 0 5px; padding-left:8px; border-left:3px solid #879187; font-size:12px; }
+#battleLog p.attack { border-color:var(--orange); }
+#battleLog p.defense { border-color:var(--cyan); }
+#battleLog p.energy { border-color:var(--yellow); }
+
+.winner { text-align:center; max-width:620px; margin:60px auto; padding:42px; }
+.winnerIcon { width:100px; height:100px; margin:15px auto; display:grid; place-items:center; border:4px solid var(--ink); border-radius:50%; background:var(--lime); box-shadow:8px 8px 0 var(--ink); font-family:"Black Ops One"; font-size:38px; }
+.winner h2 { margin:18px 0 6px; text-transform:uppercase; font-size:38px; }
+.winner p { margin:0; }
+.winnerActions { display:flex; justify-content:center; gap:12px; margin-top:24px; }
+.secondaryButton { background:white; box-shadow:6px 6px 0 var(--ink); }
+
+@media (max-width: 850px) {
+  .selectionGrid { grid-template-columns:1fr; }
+  .fighters { grid-template-columns:1fr 60px 1fr; }
+  .fighter { padding-left:20px; padding-right:20px; }
+  .versus { width:58px; height:58px; }
+  .combatPanel { grid-template-columns:1fr; }
+  .turnInfo, .logBox { border:0; }
+  .logBox { border-top:2px solid var(--ink); padding:12px 0 0; }
+  .actions { grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .app { width:min(100% - 20px, 1180px); }
+  .topbar h1 { font-size:34px; }
+  .roundBadge { width:68px; height:68px; }
+  .fighters { grid-template-columns:1fr; }
+  .fighter { min-height:300px; }
+  .versus { position:absolute; left:calc(50% - 29px); margin-top:-29px; }
+  .battle { position:relative; }
+  .fighterOne { padding-bottom:12px; }
+  .fighterTwo { border-top:2px dashed rgba(22,32,42,.25); }
+  .actions { grid-template-columns:1fr; }
+  .actionButton { min-height:60px; }
+  .winnerActions { flex-direction:column; }
+  .winnerActions button { width:100%; }
+}
